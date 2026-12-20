@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>化学期末复习需求收集</title>
+<style>
+  :root{
+    --bg:#f4f0e6;
+    --card:#fffdf7;
+    --ink:#22322c;
+    --muted:#6c7a72;
+    --line:#e3dccb;
+    --green:#2e6b5c;
+    --green-2:#3f8574;
+    --green-soft:#e6f0ea;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 560px at -10% -10%, #e2efe6 0%, transparent 60%),
+      radial-gradient(900px 640px at 110% 0%, #f9ead6 0%, transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.65;
+    font-size:16px;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:120px;
+  }
+  body.modal-open{overflow:hidden}
+
+  /* top progress */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(246,243,234,.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:780px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .top-title{font-size:13px;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
+  .progress-track{flex:1;height:6px;border-radius:99px;background:#e6e0d0;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),#6fae97);border-radius:99px;transition:width .25s}
+  .progress-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  main{max-width:780px;margin:0 auto;padding:8px 20px 0}
+
+  /* hero */
+  .hero{padding:26px 4px 6px}
+  .hero-badge{
+    display:inline-block;font-size:12px;letter-spacing:.06em;color:var(--green);
+    background:var(--green-soft);border-radius:999px;padding:4px 12px;margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:Georgia,"Songti SC","STSong","SimSun",serif;
+    font-size:clamp(30px,6vw,44px);line-height:1.25;margin:0;letter-spacing:.02em;
+  }
+  .hero .greet{margin-top:14px;font-size:18px;font-weight:600;color:var(--green)}
+  .hero .lead{margin:10px 0 0;color:#4d5b54;font-size:15px;max-width:62ch}
+  .hero .note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* sections */
+  .sec{margin-top:34px}
+  .sec-head{display:flex;gap:14px;align-items:flex-start;margin:0 4px 6px}
+  .sec-no{
+    flex:none;width:36px;height:36px;border-radius:12px;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Songti SC",serif;font-size:18px;font-weight:600;margin-top:2px;
+    box-shadow:0 3px 8px rgba(46,107,92,.25);
+  }
+  .sec-head h2{margin:0;font-size:21px;letter-spacing:.02em}
+  .sec-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+
+  /* question card */
+  .q{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;margin:12px 0;box-shadow:0 1px 0 rgba(34,50,44,.03);
+  }
+  .q-head{display:flex;gap:10px;align-items:flex-start}
+  .q-no{
+    flex:none;width:25px;height:25px;border-radius:50%;background:var(--green-soft);color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;
+  }
+  .q-title{margin:0;font-size:16px;font-weight:600;line-height:1.5}
+  .q-hint{margin:6px 0 0 35px;font-size:13px;color:var(--muted)}
+
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-left:35px}
+  .pill{
+    appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff;color:#33423b;
+    font:inherit;font-size:14.5px;line-height:1.4;padding:8px 14px;border-radius:999px;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;min-height:38px;
+  }
+  .pill:hover{border-color:#b9cfc4;background:#f6faf7}
+  .pill[aria-pressed="true"]{
+    background:var(--green);border-color:var(--green);color:#fff;
+    box-shadow:0 2px 8px rgba(46,107,92,.25);
+  }
+  .pill:focus-visible{outline:2px solid #6fae97;outline-offset:2px}
+
+  .tinput{
+    width:100%;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    font:inherit;font-size:15px;background:#fff;color:var(--ink);
+  }
+  .q > .tinput{margin-left:0}
+  .tinput::placeholder{color:#a4ada7}
+  .tinput:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,107,94,.12)}
+  textarea.tinput{resize:vertical;min-height:64px;line-height:1.6}
+  input[type="date"].tinput{min-height:42px}
+
+  .extra{
+    margin:12px 0 0 35px;padding:10px 12px;background:#faf7ef;
+    border:1px dashed #ded5c2;border-radius:10px;
+  }
+  .extra-label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:2px}
+  .extra .tinput{margin-top:4px;background:#fff}
+
+  /* bottom bar */
+  .bottombar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(255,253,247,.93);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .bottombar-inner{
+    max-width:780px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:12px;justify-content:space-between;
+  }
+  .bb-info{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;min-width:0}
+  .bb-info b{color:var(--green);font-weight:600}
+  .bb-actions{display:flex;gap:8px;flex:none}
+  .btn-primary{
+    appearance:none;-webkit-appearance:none;border:none;background:var(--green);color:#fff;
+    font:inherit;font-weight:600;font-size:15px;padding:10px 20px;border-radius:999px;cursor:pointer;
+    box-shadow:0 4px 12px rgba(46,107,92,.28);transition:transform .1s,background .15s;
+  }
+  .btn-primary:hover{background:var(--green-2)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{
+    appearance:none;-webkit-appearance:none;background:transparent;border:1px solid var(--line);
+    color:#4d5b54;font:inherit;font-size:13.5px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  }
+  .btn-ghost:hover{background:#f3efe4}
+
+  /* modal */
+  .overlay{
+    position:fixed;inset:0;z-index:60;background:rgba(20,30,26,.45);
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  }
+  .modal{
+    width:100%;max-width:620px;max-height:88vh;display:flex;flex-direction:column;
+    background:var(--card);border-radius:18px;padding:20px;
+    box-shadow:0 24px 60px rgba(20,30,26,.32);
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .modal-head h2{margin:0;font-size:19px}
+  .icon-btn{
+    appearance:none;-webkit-appearance:none;border:none;background:#f1ece0;width:34px;height:34px;
+    border-radius:50%;font-size:15px;color:#4d5b54;cursor:pointer;flex:none;
+  }
+  .icon-btn:hover{background:#e6dfd0}
+  .modal-desc{margin:8px 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
+  .summary{
+    width:100%;flex:1;min-height:200px;resize:none;border:1px solid var(--line);border-radius:10px;
+    background:#fbf9f2;padding:12px;font:inherit;font-size:13.5px;line-height:1.7;color:#33423b;
+    white-space:pre-wrap;overflow:auto;
+  }
+  .summary:focus{outline:none;border-color:var(--green)}
+  .modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .modal-actions .btn-primary{padding:9px 18px;font-size:14.5px}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);
+    background:#22322c;color:#fff;padding:8px 16px;border-radius:999px;font-size:13.5px;
+    z-index:70;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:520px){
+    main{padding:8px 14px 0}
+    .topbar-inner{padding:10px 14px}
+    .top-title{font-size:12px}
+    .q{padding:16px 14px 14px}
+    .q-hint,.opts,.extra{margin-left:0;padding-left:0}
+    .extra{margin-left:0;padding:10px 12px}
+    .bottombar-inner{padding:10px 14px}
+    .bb-info{font-size:12.5px}
+    .bb-saved{display:none}
+    .btn-primary{padding:10px 18px}
+    .hero h1{font-size:31px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="top-title">化学期末复习 · 需求收集</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-count" id="progress-count">0 / 0</span>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <div class="hero-badge">中国农业大学烟台研究院 · 农业设施科学与技术 · 1+3</div>
+    <h1>无机化学期末复习<br>需求收集</h1>
+    <div class="greet" id="greet">你好，同学</div>
+    <p class="lead">花 5 分钟把下面的选一选，拿不准就选「不确定」。填完点底部的「生成答案」，复制发回就行；教材、课件和真题的照片单独发。</p>
+    <p class="note">内容只保存在这台设备的浏览器里，不会上传。没填完关掉也没关系，下次打开还在。</p>
+  </header>
+
+  <div id="sections"></div>
+</main>
+
+<div class="bottombar">
+  <div class="bottombar-inner">
+    <div class="bb-info">
+      <span>已填 <b id="bb-count">0</b> / <span id="bb-total">0</span></span>
+      <span class="bb-saved">· 自动保存已开启</span>
+    </div>
+    <div class="bb-actions">
+      <button type="button" class="btn-ghost" id="reset-btn">清空</button>
+      <button type="button" class="btn-primary" id="gen-btn">生成答案</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title">你的答案</h2>
+      <button type="button" class="icon-btn" id="close-modal" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-desc">复制下面这段文字发回即可；没填的题会标成「（未填）」，不影响。照片和文件单独发。</p>
+    <textarea class="summary" id="summary" readonly></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="copy-btn">复制全文</button>
+      <button type="button" class="btn-ghost" id="md-btn">下载 .md</button>
+      <button type="button" class="btn-ghost" id="json-btn">下载 .json</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORAGE_KEY = 'inorganic-chem-survey-v1';
+
+  /* ============ 题目配置 ============ */
+  var SECTIONS = [
+    {
+      id:'s1', no:'一', title:'课程与教材',
+      desc:'先确认你上的是哪门课、用哪本书。不确定就看选课页面，或者直接选「不确定」。',
+      questions:[
+        { id:'q_course_name', type:'single', label:'这门课在课表 / 教务系统里的准确名称是？',
+          options:['无机化学','无机及分析化学','普通化学（无机部分）','其他'],
+          extra:{ when:['其他'], label:'课程全称 / 课程代码', placeholder:'例：无机及分析化学，课程代码 XXX' } },
+        { id:'q_textbook', type:'textarea', label:'教材的书名、作者、版次、出版社（写不全没关系）',
+          placeholder:'例：《无机化学》（第五版）大连理工大学无机化学教研室 编，高等教育出版社',
+          hint:'记不清就翻到扉页拍张照，最后和资料一起发。' },
+        { id:'q_photos', type:'multi', label:'教材这边能拍 / 发哪些给我？（多选）',
+          options:['教材封面','版权页 / 扉页','目录','整套教材','不太方便拍','没有纸质书'] },
+        { id:'q_materials', type:'multi', label:'你手上有哪些资料？（多选）',
+          options:['教材','配套习题册','实验指导书','老师自编讲义','课件 PPT','课后作业','都没有'],
+          extra:{ label:'资料名称 / 从哪拿的（选填）', placeholder:'例：校本习题册，群里发的' } },
+        { id:'q_teacher', type:'text', label:'授课老师是谁？（选填）', placeholder:'写姓氏或名字都行' },
+        { id:'q_standard', type:'single', label:'老师说过考试以什么为准吗？',
+          options:['以教材为准','以课件为准','两者结合','没说过','不确定'] },
+        { id:'q_credits', type:'text', label:'学分 / 学时大概多少？（选填）', placeholder:'例：3 学分，48 学时' },
+        { id:'q_lab', type:'single', label:'有没有实验课或实验内容？',
+          options:['有独立实验课','有实验内容，但不单独设课','没有','不确定'] },
+        { id:'q_lab_exam', type:'single', label:'实验内容算进期末笔试吗？', options:['算','不算','不确定'] },
+        { id:'q_scope', type:'single', label:'这学期实际讲到哪了？',
+          options:['只讲无机部分，分析化学下学期讲','无机 + 一部分分析化学','无机和分析都讲完了','不确定'],
+          extra:{ label:'停在哪一章 / 最后一章叫什么', placeholder:'例：停在「配位化合物」' } },
+        { id:'q_ppt_where', type:'multi', label:'课件和通知一般发在哪里？（多选）',
+          options:['雨课堂','学习通','QQ 群','微信群','邮箱','课程网站','不发课件','不确定'] }
+      ]
+    },
+    {
+      id:'s2', no:'二', title:'考试形式与范围',
+      desc:'这部分决定程序里练什么、怎么练。记得不清的选「不确定」就好。',
+      questions:[
+        { id:'q_open', type:'single', label:'期末是闭卷还是开卷？', options:['闭卷','开卷','半开卷（可带一页纸之类）','不确定'] },
+        { id:'q_types', type:'multi', label:'考哪些题型？（多选）',
+          options:['选择','填空','判断','简答','配平写方程式','计算','推断','滴定计算','其他'],
+          extra:{ label:'各题型题量 / 分值（记得的话）', placeholder:'例：选择 20 题每题 2 分，计算 4 题共 40 分' } },
+        { id:'q_calc', type:'single', label:'计算器要求？', options:['普通计算器','科学计算器','带函数计算器','不允许使用','不确定'] },
+        { id:'q_table', type:'single', label:'考试会发元素周期表 / 常数表吗？', options:['会发','不发，要自己记','不确定'] },
+        { id:'q_outline', type:'single', label:'老师给过考试大纲或划重点吗？',
+          options:['有，之后发你','老师口头划过','没有','不确定'],
+          extra:{ label:'明确不考的章节 / 重点章节', placeholder:'例：热化学不考；酸碱平衡是重点' } },
+        { id:'q_exam_date', type:'date', label:'考试日期', hint:'知道就填，不知道空着。' },
+        { id:'q_time', type:'single', label:'从现在到考试，每天大概能抽出多少时间复习？',
+          options:['30 分钟以内','30–60 分钟','1–2 小时','2–3 小时','3 小时以上'] },
+        { id:'q_paper', type:'single', label:'纸笔考试还是机考？', options:['纸笔','机考','不确定'] }
+      ]
+    },
+    {
+      id:'s3', no:'三', title:'真题与资料',
+      desc:'有就发，没有也没关系，照着教材和课件一样能做。',
+      questions:[
+        { id:'q_past_channel', type:'single', label:'学校或学院有公开渠道能拿到历年真题吗？',
+          options:['有','没有','不确定'],
+          extra:{ label:'什么渠道？（选填）', placeholder:'例：打印店 / 学长学姐 / 群文件 / 教务处' } },
+        { id:'q_past_years', type:'text', label:'你手上有哪些年份的真题？', placeholder:'例：2022、2023；没有就写「没有」' },
+        { id:'q_past_answer', type:'single', label:'真题带答案吗？', options:['有完整答案','有部分答案','只有题','没有真题','不确定'] },
+        { id:'q_more', type:'multi', label:'下面这些还有吗？（多选）', options:['样卷','模拟题','课后作业合集','课件里的例题习题','都没有','不确定'] },
+        { id:'q_send', type:'multi', label:'资料准备怎么发回来？（多选）', options:['微信直接发文件','QQ','网盘链接','拍照','当面拷','其他'] }
+      ]
+    },
+    {
+      id:'s4', no:'四', title:'你的情况和偏好',
+      desc:'最后几题，决定程序做成什么样子。',
+      questions:[
+        { id:'q_weak', type:'multi', label:'目前觉得哪几章最吃力？（多选）',
+          options:['物质的量与化学计量','气体','热化学与焓','化学平衡','酸碱平衡','沉淀溶解平衡','氧化还原与电化学','配位化合物','误差与数据处理','滴定分析','都还行','说不清'] },
+        { id:'q_style', type:'single', label:'喜欢哪种复习方式？',
+          options:['按章节刷题','按套卷模考','先过知识点再刷题','先刷错题','混合着来'] },
+        { id:'q_device', type:'single', label:'主要在什么设备上打开？', options:['手机为主','电脑为主','都会用'] },
+        { id:'q_offline', type:'single', label:'需要离线也能用的单文件吗？', options:['需要','无所谓'] },
+        { id:'q_features', type:'multi', label:'除刷题外，还想要哪些功能？（多选）',
+          options:['考试倒计时','每日任务','错题本','章节进度','成绩统计','随机抽题','模拟计时交卷','都不要，能刷题就行'] },
+        { id:'q_focus', type:'single', label:'更看重题量还是解析？', options:['题量大','解析详细','两者都要'] },
+        { id:'q_theme', type:'single', label:'界面偏好？', options:['浅色清爽','深色护眼','跟随系统'] },
+        { id:'q_font', type:'single', label:'字号？', options:['标准','偏大'] },
+        { id:'q_other', type:'textarea', label:'其他想说的 / 老师特别强调的 / 你担心的', placeholder:'随便写两句就行' }
+      ]
+    }
+  ];
+
+  /* 编号 + 扁平列表 */
+  var ALL = [];
+  var num = 0;
+  SECTIONS.forEach(function(sec){
+    sec.questions.forEach(function(q){
+      q.no = ++num;
+      q.section = sec;
+      ALL.push(q);
+    });
+  });
+
+  var state = { answers:{}, extras:{} };
+
+  /* ============ 工具函数 ============ */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function two(n){ return String(n).padStart(2,'0'); }
+  function nowStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + two(d.getMonth()+1) + '-' + two(d.getDate()) + ' ' + two(d.getHours()) + ':' + two(d.getMinutes());
+  }
+  function todayCompact(){
+    var d = new Date();
+    return '' + d.getFullYear() + two(d.getMonth()+1) + two(d.getDate());
+  }
+  function getGreeting(){
+    var h = new Date().getHours();
+    if(h < 5) return '凌晨好';
+    if(h < 9) return '早上好';
+    if(h < 12) return '上午好';
+    if(h < 14) return '中午好';
+    if(h < 18) return '下午好';
+    return '晚上好';
+  }
+
+  /* ============ 持久化 ============ */
+  function save(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v:1, answers: state.answers, extras: state.extras }));
+    }catch(e){ /* 隐私模式等情况下忽略 */ }
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && typeof d.answers === 'object' && d.answers) state.answers = d.answers;
+      if(d && typeof d.extras === 'object' && d.extras) state.extras = d.extras;
+    }catch(e){ /* 损坏数据直接忽略 */ }
+  }
+
+  /* ============ 渲染 ============ */
+  function extraVisible(q){
+    if(!q.extra) return false;
+    if(!q.extra.when || !q.extra.when.length) return true;
+    var v = state.answers[q.id];
+    if(Array.isArray(v)) return v.some(function(x){ return q.extra.when.indexOf(x) >= 0; });
+    return q.extra.when.indexOf(v) >= 0;
+  }
+
+  function renderQuestion(q){
+    var val = state.answers[q.id];
+    var field = '';
+    if(q.type === 'single' || q.type === 'multi'){
+      var sel = q.type === 'single' ? (val === undefined ? null : val) : (Array.isArray(val) ? val : []);
+      field = '<div class="opts" role="group" aria-label="' + esc(q.label) + '">' +
+        q.options.map(function(o){
+          var on = q.type === 'single' ? sel === o : sel.indexOf(o) >= 0;
+          return '<button type="button" class="pill" data-q="' + q.id + '" data-val="' + esc(o) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o) + '</button>';
+        }).join('') + '</div>';
+    } else if(q.type === 'text'){
+      field = '<input class="tinput" type="text" data-input="' + q.id + '" value="' + esc(val || '') + '" placeholder="' + esc(q.placeholder || '') + '" autocomplete="off">';
+    } else if(q.type === 'textarea'){
+      field = '<textarea class="tinput" rows="' + (q.rows || 2) + '" data-input="' + q.id + '" placeholder="' + esc(q.placeholder || '') + '">' + esc(val || '') + '</textarea>';
+    } else if(q.type === 'date'){
+      field = '<input class="tinput" type="date" data-input="' + q.id + '" value="' + esc(val || '') + '">';
+    }
+
+    var extra = '';
+    if(q.extra){
+      extra = '<div class="extra" data-extra-for="' + q.id + '"' + (extraVisible(q) ? '' : ' hidden') + '>' +
+        '<label class="extra-label" for="ex-' + q.id + '">' + esc(q.extra.label || '补充（选填）') + '</label>' +
+        '<input class="tinput" id="ex-' + q.id + '" type="text" data-extra-input="' + q.id + '" value="' + esc(state.extras[q.id] || '') + '" placeholder="' + esc(q.extra.placeholder || '') + '" autocomplete="off">' +
+        '</div>';
+    }
+
+    return '<article class="q" id="wrap-' + q.id + '">' +
+      '<div class="q-head"><span class="q-no">' + q.no + '</span><h3 class="q-title">' + esc(q.label) + '</h3></div>' +
+      (q.hint ? '<p class="q-hint">' + esc(q.hint) + '</p>' : '') +
+      field + extra +
+      '</article>';
+  }
+
+  function render(){
+    var root = $('#sections');
+    root.innerHTML = SECTIONS.map(function(sec){
+      var qs = sec.questions.map(renderQuestion).join('');
+      return '<section class="sec" id="' + sec.id + '">' +
+        '<div class="sec-head"><span class="sec-no">' + sec.no + '</span><div><h2>' + esc(sec.title) + '</h2><p>' + esc(sec.desc) + '</p></div></div>' +
+        qs +
+        '</section>';
+    }).join('');
+  }
+
+  /* ============ 状态更新 ============ */
+  function isAnswered(q){
+    var v = state.answers[q.id];
+    if(q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return typeof v === 'string' ? v.trim() !== '' : (v != null && v !== '');
+  }
+
+  function updateProgress(){
+    var done = 0;
+    ALL.forEach(function(q){ if(isAnswered(q)) done++; });
+    var total = ALL.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('#progress-fill').style.width = pct + '%';
+    $('#progress-count').textContent = done + ' / ' + total;
+    $('#bb-count').textContent = done;
+    $('#bb-total').textContent = total;
+  }
+
+  function refreshExtra(qid){
+    var q = ALL.find(function(x){ return x.id === qid; });
+    if(!q || !q.extra) return;
+    var el = document.querySelector('[data-extra-for="' + qid + '"]');
+    if(!el) return;
+    if(extraVisible(q)) el.removeAttribute('hidden');
+    else el.setAttribute('hidden','');
+  }
+
+  function afterChange(qid){
+    refreshExtra(qid);
+    save();
+    updateProgress();
+  }
+
+  /* ============ 生成答案 ============ */
+  function formatAnswer(q){
+    var v = state.answers[q.id];
+    if(q.type === 'multi'){
+      return (Array.isArray(v) && v.length) ? v.join('、') : '（未填）';
+    }
+    if(typeof v === 'string' && v.trim() !== '') return v.trim();
+    return '（未填）';
+  }
+
+  function buildSummary(){
+    var lines = [];
+    lines.push('无机化学期末复习需求收集');
+    lines.push('填写时间：' + nowStr());
+    SECTIONS.forEach(function(sec){
+      lines.push('');
+      lines.push('【' + sec.title + '】');
+      sec.questions.forEach(function(q){
+        lines.push(q.no + '. ' + q.label + '：' + formatAnswer(q));
+        if(q.extra && extraVisible(q)){
+          var ex = (state.extras[q.id] || '').trim();
+          if(ex) lines.push('   补充：' + ex);
+        }
+      });
+    });
+    return lines.join('\n');
+  }
+
+  function buildJson(){
+    return JSON.stringify({
+      title: '无机化学期末复习需求收集',
+      generatedAt: new Date().toISOString(),
+      answers: ALL.map(function(q){
+        return {
+          no: q.no,
+          section: q.section.title,
+          id: q.id,
+          question: q.label,
+          answer: state.answers[q.id] == null ? null : state.answers[q.id],
+          extra: (q.extra && extraVisible(q)) ? (state.extras[q.id] || '') : ''
+        };
+      })
+    }, null, 2);
+  }
+
+  function openModal(){
+    $('#summary').value = buildSummary();
+    $('#overlay').removeAttribute('hidden');
+    document.body.classList.add('modal-open');
+  }
+  function closeModal(){
+    $('#overlay').setAttribute('hidden','');
+    document.body.classList.remove('modal-open');
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  function copyText(){
+    var ta = $('#summary');
+    var text = ta.value;
+    function fallback(){
+      ta.removeAttribute('readonly');
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      ta.setAttribute('readonly','');
+      toast(ok ? '已复制，去粘贴发回吧' : '复制没成功，长按文本框全选复制');
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ toast('已复制，去粘贴发回吧'); }, fallback);
+    }else{
+      fallback();
+    }
+  }
+
+  function download(filename, content, mime){
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ============ 事件绑定 ============ */
+  function bind(){
+    var root = $('#sections');
+
+    root.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.pill') : null;
+      if(!btn) return;
+      var qid = btn.dataset.q;
+      var val = btn.dataset.val;
+      var q = ALL.find(function(x){ return x.id === qid; });
+      if(!q) return;
+
+      if(q.type === 'single'){
+        state.answers[qid] = val;
+        var pills = btn.parentElement.querySelectorAll('.pill');
+        for(var i=0;i<pills.length;i++){
+          pills[i].setAttribute('aria-pressed', pills[i] === btn ? 'true' : 'false');
+        }
+      } else {
+        var arr = Array.isArray(state.answers[qid]) ? state.answers[qid].slice() : [];
+        var idx = arr.indexOf(val);
+        if(idx >= 0) arr.splice(idx, 1); else arr.push(val);
+        arr.sort(function(a,b){ return q.options.indexOf(a) - q.options.indexOf(b); });
+        state.answers[qid] = arr;
+        btn.setAttribute('aria-pressed', arr.indexOf(val) >= 0 ? 'true' : 'false');
+      }
+      afterChange(qid);
+    });
+
+    root.addEventListener('input', function(e){
+      var t = e.target;
+      if(!t || !t.dataset) return;
+      if(t.dataset.input){
+        state.answers[t.dataset.input] = t.value;
+        save();
+        updateProgress();
+      } else if(t.dataset.extraInput){
+        state.extras[t.dataset.extraInput] = t.value;
+        save();
+      }
+    });
+
+    $('#gen-btn').addEventListener('click', openModal);
+    $('#close-modal').addEventListener('click', closeModal);
+    $('#overlay').addEventListener('click', function(e){
+      if(e.target === $('#overlay')) closeModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !$('#overlay').hasAttribute('hidden')) closeModal();
+    });
+
+    $('#copy-btn').addEventListener('click', copyText);
+
+    $('#md-btn').addEventListener('click', function(){
+      download('化学期末复习需求收集-' + todayCompact() + '.md', buildSummary(), 'text/markdown;charset=utf-8');
+      toast('已开始下载 .md');
+    });
+    $('#json-btn').addEventListener('click', function(){
+      download('化学期末复习需求收集-' + todayCompact() + '.json', buildJson(), 'application/json;charset=utf-8');
+      toast('已开始下载 .json');
+    });
+
+    $('#reset-btn').addEventListener('click', function(){
+      if(!window.confirm('确定清空所有已填内容吗？此操作不可恢复。')) return;
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      state = { answers:{}, extras:{} };
+      render();
+      updateProgress();
+      toast('已清空');
+    });
+  }
+
+  /* ============ 启动 ============ */
+  load();
+  $('#greet').textContent = getGreeting() + '，同学';
+  render();
+  bind();
+  updateProgress();
+})();
+</script>
+</body>
+</html>

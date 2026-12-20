@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="pink" data-fs="m" data-font="claude">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>化学期末复习</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">中国农业大学烟台研究院 · 农业设施科学与技术</div>
+    <h1 class="cover-greet"><span id="cover-greet">你好</span><span class="name">，同学</span></h1>
+    <p class="cover-sub">普通化学 · 定量分析 期末复习</p>
+    <div class="cover-exam" id="cover-exam">距离期末考试还有 <b id="cover-days">--</b> 天</div>
+    <div>
+      <button class="cover-btn" id="start-btn">开始复习</button>
+    </div>
+    <p class="cover-foot" id="cover-foot"></p>
+    <p class="cover-books">《普通化学》（第4版）王红梅、赵士铎主编<br>《定量分析简明教程》（第3版）张莉、赵士铎主编</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="topbar-back" id="back-btn" aria-label="返回" hidden>‹</button>
+      <div class="topbar-title" id="top-title">期末复习</div>
+      <div class="topbar-right" id="top-count"></div>
+      <button class="topbar-gear" id="gear-btn" aria-label="设置">⚙</button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav class="bottomnav" id="bottomnav">
+    <div class="bottomnav-inner">
+      <button class="navbtn active" data-tab="home"><span class="ico">⌂</span>首页</button>
+      <button class="navbtn" data-tab="notes"><span class="ico">▤</span>笔记</button>
+      <button class="navbtn" data-tab="wrong"><span class="ico">✎</span>错题</button>
+      <button class="navbtn" data-tab="stats"><span class="ico">◔</span>统计</button>
+    </div>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay" hidden><div class="modal" id="modal"></div></div>
+<div class="overlay" id="tutorial-overlay" hidden><div class="modal tutorial-modal" id="tutorial-modal"></div></div>
+<div id="cake-overlay" hidden></div>
+
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

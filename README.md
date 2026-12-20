@@ -4,7 +4,7 @@
 
 ## 在线访问
 
-https://elcatty.github.io/chem-final-review/
+https://elcatty.github.io/inorganic-chem-review/
 
 ## 页面
 
@@ -77,7 +77,7 @@ python _dev/build.py
 
 ## 数据存储
 
-学习记录保存在浏览器 `localStorage`，键名为 `chem-final-review-v2`。刷新或关闭页面后记录仍在；在「统计」页可清空全部记录。清除浏览器站点数据也会删除进度。
+学习记录保存在浏览器 `localStorage`，键名为 `inorganic-chem-review-v2`。刷新或关闭页面后记录仍在；在「统计」页可清空全部记录。清除浏览器站点数据也会删除进度。
 
 ## 教材来源
 

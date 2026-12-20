@@ -3,8 +3,8 @@
 
   var EXAM_DATE = new Date(2027, 0, 12, 0, 0, 0);
   var DAILY_GOAL = 10;
-  var STORE_KEY = 'chem-final-review-v2';
-  var OLD_KEY = 'chem-final-review-v1';
+  var STORE_KEY = 'inorganic-chem-review-v2';
+  var OLD_KEY = 'inorganic-chem-review-v1';
   var SECRET_CODE = '1108';
 
   var $ = function(sel, root){ return (root || document).querySelector(sel); };
